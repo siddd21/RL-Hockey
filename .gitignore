@@ -1,0 +1,5 @@
+.*__pycache.*
+.env
+.*.DS_Store
+.DS_Store
+Video.mp4

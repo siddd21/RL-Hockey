@@ -1,0 +1,31 @@
+td3:
+  seed: 0
+  
+  # learning
+  alpha: 0.001
+  beta: 0.001
+  gamma: 0.99
+  tau: 0.005
+
+  # replay
+  buffer_size: 1000000
+  batch_size: 256
+
+  # training
+  warmup: 10000
+  update_actor_interval: 2
+  exploration_noise: 0.1
+  target_policy_noise: 0.2
+  target_noise_clip: 0.5
+  noise_tyep: white
+
+  # network
+  layer1_size: 400
+  layer2_size: 300
+
+
+selfplay:
+  pool_size: 10
+  opponent_update_steps: 50000
+  opponent_sampling: "uniform"
+  basic_mix_prob: 0.3

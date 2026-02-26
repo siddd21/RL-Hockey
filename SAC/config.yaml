@@ -1,0 +1,74 @@
+# environment: Pendulum-v1
+# render_mode: rgb_array
+# device: cuda
+
+# lr: 3e-4
+# batch_size: 256
+# alpha: 0.2
+# tau: 0.005
+# gamma: 0.99
+# buffer_size: 1e6
+# max_episodes: 5000
+# max_timesteps: 200
+# target_entropy: -0.2
+
+# key: sac_pendulum
+
+# checkpoint_path: checkpoints/RL_sac_pendulum_2026-02-19-15-16-05/episode_2950
+
+# environment: LunarLanderContinuous-v3
+# render_mode: rgb_array
+# device: cuda
+
+# lr: 3e-4
+# batch_size: 256
+# alpha: 0.2
+# tau: 0.005
+# gamma: 0.99
+# buffer_size: 1e6
+# max_episodes: 5000
+# max_timesteps: 1000
+
+# key: sac_lunar_lander
+
+# checkpoint_path: checkpoints/RL_sac_lunar_lander_2026-01-22-14-06-45/episode_300
+
+environment: HockeyEnv
+render_mode: rgb_array
+device: cuda
+start_from_checkpoint: True
+reset_entropy: 
+  reset: True
+  alpha: 0.05
+  entropy: -4
+
+lr: 8e-4
+alpha_lr: 1e-4
+batch_size: 256
+alpha: 0.2
+tau: 0.005
+gamma: 0.99
+buffer_size: 1e6
+max_episodes: 50000
+max_timesteps: 200
+other_games_probability: 0
+
+key: sac_hockey
+
+checkpoint_path: checkpoints/RL_sac_hockey_2026-02-24-13-11-45/episode_10150
+TD7_path: checkpoints/TD7
+TD7_path2: TD3/selfplay_v3/checkpoints_curriculum_league/step_500000
+RDQN_path: checkpoints/RDQN/rainbow_step_2340000.pt
+RDQN_path2: checkpoints/RDQN/rainbow_step_1070000.pt
+SAC_path: checkpoints/RL_sac_hockey_2026-02-21-12-59-43/episode_9050
+SAC_path2: checkpoints/RL_sac_hockey_2026-02-22-12-09-08/episode_4450
+SAC_path3: checkpoints/RL_sac_hockey_2026-02-20-23-06-15/episode_6900
+SAC_path4: checkpoints/RL_sac_hockey_2026-02-22-16-05-37/episode_22300
+SAC_path5: checkpoints/RL_sac_hockey_2026-02-23-00-36-10/episode_12650
+SAC_path6: checkpoints/RL_sac_hockey_2026-02-23-14-11-54/episode_12350
+SAC_path7: checkpoints/RL_sac_hockey_2026-02-23-19-54-01/episode_20350
+SAC_path8: checkpoints/RL_sac_hockey_2026-02-24-13-11-45/episode_10150
+SAC_path9: checkpoints/RL_sac_hockey_2026-02-24-21-59-34/episode_12500
+SAC_reward_shaping: checkpoints/RL_sac_hockey_2026-02-23-19-59-57/episode_9200
+other_games_path: other_games
+

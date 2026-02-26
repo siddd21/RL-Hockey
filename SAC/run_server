@@ -1,0 +1,1 @@
+python run_client.py --server-url comprl.cs.uni-tuebingen.de --server-port 65335 --token afa36a80-6839-4776-9a59-daba92d6c0e1 --args --agent=sa

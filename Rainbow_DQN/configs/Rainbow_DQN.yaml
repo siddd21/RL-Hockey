@@ -1,0 +1,48 @@
+
+seed: 42
+device: "auto"            
+
+env:
+  name: "Hockey"
+  obs_dim: 18
+  
+
+agent:
+  kind: "rainbow" 
+  gamma: 0.95
+  lr: 0.0001
+  n_atoms: 51
+  v_min: -15.0
+  v_max: 15.0
+  n_steps: 3
+  buffer_size: 1000000
+  batch_size: 256
+  per_alpha: 0.5
+  per_beta: 0.4
+  per_beta_inc: 1e-6
+  target_update_freq: 1000
+  use_soft_update: false
+  tau: 0.005
+  grad_clip: 10.0
+  resume:
+    enabled: false
+    player_ckpt: "./runs_rainbow_hockey/checkpoints_curriculum_league_v2/rainbow_step_2000000.pt"
+
+n_step: 5
+
+train:
+  total_steps: 10000000
+  learn_starts: 10000
+
+  save_interval_steps: 10000
+
+eval:
+    interval_steps: 7000
+    episodes_per_opponent: 20
+
+use_action_map: true  
+use_shaped_reward: true
+paths:
+  out_dir: "./runs/test_hockey"
+  ckpt_dir: "${paths.out_dir}/checkpoints"
+  csv_dir: "${paths.out_dir}/csv"
